@@ -44,42 +44,43 @@ main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2
 .bigbtn:active{transform:scale(.96)}
 .bigbtn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 
-/* ---- 籤筒 & 籤枝 ---- */
-.tubecap{width:100%;text-align:center;font-family:"KaiTi","DFKai-SB","Noto Serif TC",serif;font-weight:900;letter-spacing:.5em;
-  color:#ffe9a8;padding:10px 0 9px;border-radius:18px 18px 4px 4px;margin-bottom:-6px;position:relative;z-index:2;
-  background:linear-gradient(180deg,#d8282f,#8f1118);border:3px solid #e7c25a;border-bottom:0;
-  text-shadow:0 2px 6px rgba(0,0,0,.6);box-shadow:0 0 24px rgba(255,60,60,.45)}
-.board{width:100%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2.2vw,14px);padding:46px 26px 22px;
-  border-radius:4px 4px 26px 26px;min-height:300px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,200,90,.16),transparent 65%),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,transparent 3px 9px),
-    linear-gradient(180deg,#5a0c12,#2b0508);
-  border:3px solid #e7c25a;box-shadow:inset 0 0 50px rgba(0,0,0,.65),0 0 30px rgba(255,170,60,.25),0 10px 40px rgba(0,0,0,.45)}
-.slot{flex:1 1 0;min-width:0;max-width:58px;aspect-ratio:1/4.6;rotate:calc(var(--f)*1deg);transform-origin:50% 100%}
-.board.ready:not(.dealin) .slot{animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.21s)}
-@keyframes bob{50%{transform:translateY(-4px) rotate(.8deg)}}
-.board.dealin .slot{animation:dealin .6s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(min(var(--i),40)*14ms)}
-@keyframes dealin{from{transform:translateY(-90px) rotate(-18deg);opacity:0}}
+/* ---- 卡片 ---- */
+.board{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,18px);padding:22px 18px;
+  perspective:1100px;border-radius:24px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,200,90,.16),transparent 65%),var(--panel);
+  border:1px solid var(--line);box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.35)}
+.board.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
+.slot{aspect-ratio:3/4.3;min-width:0}
+.board.ready:not(.dealin) .slot{animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(.8deg)}}
+.board.dealin .slot{animation:dealin .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes dealin{from{transform:translateY(-120px) rotate(-20deg) scale(.4);opacity:0}}
 .board.shaking .slot{animation:scatter .26s ease-in-out 6}
 @keyframes scatter{25%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
   75%{transform:translate(calc(var(--dx)*-1),calc(var(--dy)*.4)) rotate(calc(var(--r)*-1))}}
-.stick{position:relative;display:block;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;
-  transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s,filter .4s}
-.wood{position:absolute;inset:0;border-radius:7px 7px 3px 3px;
-  background:repeating-linear-gradient(0deg,rgba(110,60,15,.14) 0 2px,transparent 2px 9px),
-    linear-gradient(90deg,#a56c2e,#f3d79f 30%,#e2b86f 62%,#9a6228);
-  box-shadow:inset 0 0 0 1px rgba(70,35,0,.55),3px 5px 10px rgba(0,0,0,.55)}
-.tip{position:absolute;left:0;right:0;top:0;height:20%;border-radius:7px 7px 0 0;
-  background:linear-gradient(90deg,#7d0d14,#e0343c 40%,#a8121a);box-shadow:inset 0 -2px 0 rgba(255,225,150,.6)}
-.num{position:absolute;left:0;right:0;top:24%;bottom:6%;display:flex;align-items:center;justify-content:center;
-  writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.05em;
-  font-family:"KaiTi","DFKai-SB","Noto Serif TC",serif;font-weight:900;color:#7a0d12;
-  font-size:clamp(20px,6vw,28px);text-shadow:0 1px 0 rgba(255,240,200,.7)}
-.board.ready .stick:hover{transform:translateY(-8px) rotate(-2deg)}
-.stick.hl{transform:translateY(-10px)}
-.stick.hl .wood{box-shadow:0 0 0 2px #ffe14a,0 0 20px 5px rgba(255,200,60,.9)}
-.stick.pulled{transform:scale(1.22);z-index:5;filter:drop-shadow(0 0 14px #ffd24a)}
-.stick.pulled .wood{box-shadow:0 0 0 2px #fff3b0,0 0 26px 8px rgba(255,210,70,.95)}
+.stick{position:relative;display:block;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;
+  transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.9,.25,1),opacity .4s,filter .4s}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;overflow:hidden}
+.back{
+  background:
+    radial-gradient(circle at 50% 46%,rgba(255,225,150,.28) 0 30%,transparent 31%),
+    repeating-linear-gradient(45deg,rgba(255,225,150,.10) 0 6px,transparent 6px 14px),
+    linear-gradient(160deg,#d8282f,#7d0d14);
+  border:3px solid #e7c25a;box-shadow:0 0 18px rgba(255,120,60,.5),inset 0 0 0 5px rgba(120,10,16,.9),inset 0 0 0 6px rgba(231,194,90,.7)}
+.back .big{font-family:"KaiTi","DFKai-SB","Noto Serif TC",serif;font-weight:900;font-size:clamp(46px,15vw,84px);line-height:1;
+  color:#ffe9a8;text-shadow:0 3px 8px rgba(0,0,0,.6),0 0 18px rgba(255,200,80,.6)}
+.back .no{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);min-width:30px;padding:2px 10px;border-radius:999px;
+  background:#ffe9a8;color:#7d0d14;font-weight:900;font-size:clamp(13px,3.6vw,18px);font-family:"KaiTi","DFKai-SB","Noto Serif TC",serif}
+.back .orn{position:absolute;top:7%;left:0;right:0;color:#e7c25a;font-size:clamp(11px,3vw,16px);letter-spacing:.3em}
+.front{transform:rotateY(180deg);color:#7a0d12;font-weight:900;word-break:break-all;line-height:1.25;
+  font-family:"KaiTi","DFKai-SB","Noto Serif TC",serif;font-size:clamp(20px,6vw,34px);
+  background:linear-gradient(160deg,#fff7c2,#ffd24a 60%,#ff9d2e);border:3px solid #fff;box-shadow:0 0 40px 10px rgba(255,225,74,.85)}
+.front small{display:block;font-size:.4em;opacity:.7;margin-bottom:8px;letter-spacing:.3em}
+.board.ready .stick:hover{transform:translateY(-8px) rotateZ(-2deg) scale(1.04)}
+.stick.hl{transform:translateY(-10px) scale(1.06)}
+.stick.hl .back{box-shadow:0 0 0 3px #fff,0 0 26px 8px var(--neon3)}
+.stick.pulled{transform:rotateY(180deg) translateZ(30px) scale(1.12);z-index:5}
 .board.done .stick:not(.pulled){opacity:.3;filter:saturate(.3);pointer-events:none}
 .board.done .slot{animation:none}
 
@@ -130,13 +131,12 @@ footer{position:relative;z-index:1;text-align:center;opacity:.45;font-size:12px;
 
 <header>
   <h1>✨ 霓虹抽籤器</h1>
-  <p>從籤筒裡自己抽一支籤，或讓神明幫你選</p>
+  <p>翻開一張你相信的籤卡，或讓神明幫你選</p>
 </header>
 
 <main>
   <section class="stage">
     <div class="hint" id="hint"></div>
-    <div class="tubecap">✦ 靈 籤 筒 ✦</div>
     <div class="board ready" id="board"></div>
     <div class="btns">
       <button class="bigbtn" id="shuf">🔀 換一批</button>
@@ -261,18 +261,21 @@ function deal(animate = true){
   dealtKey = names.join('\n');
   state = 'ready';
   const n = slots.length;
-  els.board.className = 'board ready' + (animate ? ' dealin' : '');
+  els.board.className = 'board ready' + (K <= 4 ? ' two' : '') + (animate ? ' dealin' : '');
   els.board.innerHTML = '';
   if(n < 2){ els.board.className = 'board'; els.board.innerHTML = '<div class="empty" style="align-self:center;padding:40px 0">請在右側輸入至少 2 支籤</div>'; updateUI(); return; }
   const frag = document.createDocumentFragment();
   slots.forEach((name,i) => {
     const slot = document.createElement('div'); slot.className = 'slot';
-    slot.style.setProperty('--i', i); slot.style.setProperty('--f', ((i - (n-1)/2) * 3).toFixed(1));
-    const b = document.createElement('button'); b.className = 'stick'; b.dataset.i = i; b.setAttribute('aria-label','第 ' + NUM[i] + ' 支籤');
-    const wood = document.createElement('div'); wood.className = 'wood';
-    const tip = document.createElement('div'); tip.className = 'tip';
-    const num = document.createElement('div'); num.className = 'num'; num.textContent = NUM[i];
-    b.append(wood, tip, num); slot.append(b); frag.append(slot);
+    slot.style.setProperty('--i', i);
+    const b = document.createElement('button'); b.className = 'stick'; b.dataset.i = i; b.setAttribute('aria-label','第 ' + NUM[i] + ' 張籤卡');
+    const back = document.createElement('div'); back.className = 'face back';
+    back.innerHTML = '<div class="orn">✦ ✦ ✦</div><div class="big">籤</div>';
+    const no = document.createElement('div'); no.className = 'no'; no.textContent = NUM[i]; back.append(no);
+    const front = document.createElement('div'); front.className = 'face front';
+    const sm = document.createElement('small'); sm.textContent = '第' + NUM[i] + '籤';
+    front.append(sm, document.createTextNode(name));
+    b.append(back, front); slot.append(b); frag.append(slot);
   });
   els.board.append(frag);
   if(animate) setTimeout(() => els.board.classList.remove('dealin'), 900);
@@ -333,7 +336,7 @@ async function reshuffle(){
   els.board.classList.remove('done');
   els.board.querySelectorAll('.stick.pulled').forEach(s => s.classList.remove('pulled'));
   els.board.querySelectorAll('.slot').forEach(s => {
-    s.style.setProperty('--dx', (rnd(10) - 5) + 'px');
+    s.style.setProperty('--dx', (rnd(16) - 8) + 'px');
     s.style.setProperty('--dy', -(rnd(18)) + 'px');
     s.style.setProperty('--r', (rnd(14) - 7) + 'deg');
   });
